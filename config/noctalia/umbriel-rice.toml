@@ -1,0 +1,51 @@
+[bar.default]
+enabled = false
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Umbriel"
+sync_color_scheme = false
+
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+[wallpaper]
+directory = "@WALLPAPERS@"
+transition = ["fade", "disc", "diamond"]
+transition_duration = 750.0
+
+[dock]
+enabled = false
+
+[shell]
+corner_radius_scale = 1.2
+
+[shell.panel]
+transparency_mode = "soft"
+border_color = "#52647d"
+floating_offset = 12
+list_item_background = true
+control_center_placement = "floating"
+control_center_position = "top_right"
+wallpaper_placement = "floating"
+wallpaper_position = "center"
+
+[shell.launcher]
+app_grid = true
+search_position = "top"
+
+[notification]
+background_opacity = 0.90
+border_color = "#49617a"
+
+[osd]
+background_opacity = 0.88
+border_color = "#49617a"
+
+[control_center]
+width = 740
+
+[control_center.media]
+show_visualizer = true

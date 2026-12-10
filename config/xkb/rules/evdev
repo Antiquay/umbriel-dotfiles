@@ -1,0 +1,7 @@
+! include %S/evdev
+! layout[1] option = symbols
+  * umbriel:caps_colemak = +umbriel(primary):1
+! layout[2] option = symbols
+  * umbriel:caps_colemak = +umbriel(russian):2
+! layout[3] option = symbols
+  * umbriel:caps_colemak = +umbriel(colemak):3

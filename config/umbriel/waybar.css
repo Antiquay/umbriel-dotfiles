@@ -1,0 +1,56 @@
+@import "background.css";
+
+@define-color primary       #1a1a1a;
+@define-color secondary     #fcfcfc;
+@define-color tertiary      #bfae9f;
+@define-color accent        #ac0d77;
+
+* {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar, tooltip {
+    color: @tertiary;
+    background-color: @primary;
+    border-radius: 8px;
+}
+
+#workspaces button {
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    box-shadow: none;
+    text-shadow: none;
+    color: @tertiary;
+    margin: 0;
+    padding: 0 7px;
+}
+
+#workspaces button.active,
+#workspaces button.urgent {
+    background: @accent;
+    color: @secondary;
+}
+
+#workspaces button.active {
+    border-radius: 2px;
+}
+
+#workspaces button:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover {
+    color: @secondary;
+}
+
+#network, #pulseaudio, #battery, #clock {
+    padding: 0 7px;
+}
+
+window#waybar {
+    border-radius: 0;
+}

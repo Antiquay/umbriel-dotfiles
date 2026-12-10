@@ -1,0 +1,12 @@
+partial modifier_keys
+xkb_symbols "primary" {
+    key <CAPS> { type = "PC_SUPER_LEVEL2", symbols[Group1] = [ ISO_Next_Group, ISO_Last_Group ], actions[Group1] = [ LockGroup(group=2), LockGroup(group=3) ] };
+};
+partial modifier_keys
+xkb_symbols "russian" {
+    key <CAPS> { type = "PC_SUPER_LEVEL2", symbols[Group1] = [ ISO_First_Group, ISO_Last_Group ], actions[Group1] = [ LockGroup(group=1), LockGroup(group=3) ] };
+};
+partial modifier_keys
+xkb_symbols "colemak" {
+    key <CAPS> { type = "PC_SUPER_LEVEL2", [ ISO_First_Group, ISO_First_Group ] };
+};

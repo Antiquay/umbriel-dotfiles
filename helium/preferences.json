@@ -1,0 +1,29 @@
+{
+  "browser": {
+    "theme": {
+      "color_scheme2": 2,
+      "color_variant2": 1,
+      "user_color2": -7558172
+    }
+  },
+  "helium": {
+    "browser": {
+      "centered_location_bar": true,
+      "layout": 1,
+      "rounded_frame": false,
+      "show_avatar_button": true,
+      "show_progress_bar": false,
+      "zen_mode": false
+    }
+  },
+  "webkit": {
+    "webprefs": {
+      "default_fixed_font_size": 13,
+      "default_font_size": 16
+    }
+  },
+  "bookmark_bar": {
+    "show_on_all_tabs": false,
+    "show_tab_groups": false
+  }
+}
