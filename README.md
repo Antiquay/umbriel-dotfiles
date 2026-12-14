@@ -94,3 +94,7 @@ TTY and run `dbus-run-session umbriel`.
 Rerun the script to retry downloads or refresh the setup. Use
 `./install-void.sh --configs-only` to refresh settings and wallpapers without
 installing apps. This mode needs Bash, curl, rsync, and Python 3.
+
+If icons show as dots or boxes on Void, update the checkout and run
+`./install-void.sh --fonts-only` to install the Nerd Fonts and symbol fallback.
+Close and reopen the affected apps so they pick up the fonts.

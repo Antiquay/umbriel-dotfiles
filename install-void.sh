@@ -3,11 +3,11 @@ set -euo pipefail
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 if [[ ${1:-} == --help ]]; then
-    printf 'Usage: %s [--configs-only]\n' "$0"
+    printf 'Usage: %s [--configs-only|--fonts-only]\n' "$0"
     exit 0
 fi
-if [[ $# -gt 1 || ( $# -eq 1 && $1 != --configs-only ) ]]; then
-    printf 'Usage: %s [--configs-only]\n' "$0" >&2
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --configs-only && $1 != --fonts-only ) ]]; then
+    printf 'Usage: %s [--configs-only|--fonts-only]\n' "$0" >&2
     exit 2
 fi
 if (( EUID == 0 )); then
@@ -68,6 +68,21 @@ PYTHON
     fi
     printf 'Config backups are in %s\n' "$backup"
 }
+
+install_fonts() {
+    local font
+    for font in IBMPlexMono JetBrainsMono NerdFontsSymbolsOnly; do
+        curl -fsSL --retry 2 "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/$font.tar.xz" -o "$scratch/font.tar.xz" || return
+        mkdir -p "$HOME/.local/share/fonts/$font" || return
+        tar -xJf "$scratch/font.tar.xz" -C "$HOME/.local/share/fonts/$font" --wildcards '*.ttf' || return
+        fc-cache "$HOME/.local/share/fonts/$font" || return
+    done
+}
+
+if [[ ${1:-} == --fonts-only ]]; then
+    install_fonts
+    exit
+fi
 
 if [[ ${1:-} == --configs-only ]]; then
     install_configs
@@ -183,15 +198,7 @@ MimeType=x-scheme-handler/sota;x-scheme-handler/sota-connect;
 DESKTOP
 }
 
-install_fonts() {
-    local font
-    for font in IBMPlexMono JetBrainsMono; do
-        curl -fsSL --retry 2 "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/$font.tar.xz" -o "$scratch/font.tar.xz" || return
-        mkdir -p "$HOME/.local/share/fonts/$font" || return
-        tar -xJf "$scratch/font.tar.xz" -C "$HOME/.local/share/fonts/$font" --wildcards '*.ttf' || return
-        fc-cache "$HOME/.local/share/fonts/$font" || return
-    done
-}
+
 
 install_configs
 install_fonts || report_failure 'Nerd Fonts'
