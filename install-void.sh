@@ -60,9 +60,7 @@ PYTHON
     fi
     rsync -a --backup --backup-dir="$backup/config" "$scratch/config/" "$config/"
     rsync -a --ignore-existing "$repo/wallpapers/" "$wallpapers/"
-    if git clone --depth 1 https://github.com/Antiquay/wallpapers.git "$scratch/wallpapers"; then
-        rsync -a --ignore-existing --exclude='.git/' "$scratch/wallpapers/" "$wallpapers/"
-    else
+    if ! python3 "$repo/void/install-wallpapers.py" "$wallpapers"; then
         report_failure 'wallpaper download'
     fi
     if [[ ! -s "$state/wallpaper" && -r "$wallpapers/beach-blue.png" ]]; then

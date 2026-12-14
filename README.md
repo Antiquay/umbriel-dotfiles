@@ -92,4 +92,4 @@ TTY and run `dbus-run-session umbriel`.
 
 Rerun the script to retry downloads or refresh the setup. Use
 `./install-void.sh --configs-only` to refresh settings and wallpapers without
-installing apps. This mode needs Bash, Git, rsync, and Python 3.
+installing apps. This mode needs Bash, curl, rsync, and Python 3.
