@@ -1,0 +1,12 @@
+dev.vencord.Vesktop
+org.telegram.desktop
+org.localsend.localsend_app
+org.prismlauncher.PrismLauncher
+org.libreoffice.LibreOffice
+org.kde.kdenlive
+org.audacityteam.Audacity
+org.videolan.VLC
+com.spotify.Client
+com.valvesoftware.Steam
+net.lutris.Lutris
+sh.ppy.osu

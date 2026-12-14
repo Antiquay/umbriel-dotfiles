@@ -60,3 +60,36 @@ On both systems, the config installer backs up replaced files under `~/.backups/
 ## Credits
 
 The Umbriel config is based on the [Umbriel package example](https://github.com/noctalia-dev/umbriel). The Waybar and Rofi styles are adapted from [ViegPhunt’s dotfiles](https://github.com/ViegPhunt/Dotfiles). Upstream license notices are in `licenses/`.
+
+## Install on Void Linux
+
+For **x86_64 Void Linux with glibc**, run the installer as your regular account
+from Void. It asks for sudo when installing system packages and services.
+
+```bash
+sudo xbps-install -S git
+git clone https://github.com/Antiquay/umbriel-dotfiles.git
+cd umbriel-dotfiles
+./install-void.sh
+```
+
+The installer sets up Umbriel, Noctalia, Waybar, Rofi, Foot, Neovim, Fish,
+the CLI tools in [the package list](void/packages.txt), and the applications
+in [the Flatpak list](void/flatpaks.txt), including Vesktop and Telegram. It
+installs Herdr from its upstream installer, downloads the official Helium
+AppImage, and runs Sota Connect's daemon under runit. XBPS may prompt for the
+signing key of [the Umbriel and Noctalia repository](https://docs.noctalia.dev/umbriel/installation/#void-linux).
+
+Desktop settings are installed under `~/.config`, with copies of changed files
+in `~/.backups/umbriel-void.*`. Wallpapers from
+[Antiquay/wallpapers](https://github.com/Antiquay/wallpapers) go to
+`~/Pictures/wallpapers`. Existing wallpapers are kept. Account profiles,
+logins, and VPN credentials stay local.
+
+Log out and back in to pick up the Sota Connect group, then select **Umbriel**
+at login. If your login manager does not offer a Wayland session, log in on a
+TTY and run `dbus-run-session umbriel`.
+
+Rerun the script to retry downloads or refresh the setup. Use
+`./install-void.sh --configs-only` to refresh settings and wallpapers without
+installing apps. This mode needs Bash, Git, rsync, and Python 3.

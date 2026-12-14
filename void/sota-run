@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+install -d -o root -g sota-connect -m 0750 /run/sota-connect
+install -d -o root -g sota-connect -m 0710 /var/lib/sota-connect
+exec chpst -u root:sota-connect /usr/local/lib/sota-connect/kittend \
+    --state-dir /var/lib/sota-connect \
+    --endpoint /run/sota-connect/kittend.sock \
+    --socket-group sota-connect

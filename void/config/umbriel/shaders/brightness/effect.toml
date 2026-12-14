@@ -1,0 +1,27 @@
+[effects.preset.brightness-30]
+kind = "screen"
+shader = "30.glsl"
+
+[effects.preset.brightness-40]
+kind = "screen"
+shader = "40.glsl"
+
+[effects.preset.brightness-50]
+kind = "screen"
+shader = "50.glsl"
+
+[effects.preset.brightness-60]
+kind = "screen"
+shader = "60.glsl"
+
+[effects.preset.brightness-70]
+kind = "screen"
+shader = "70.glsl"
+
+[effects.preset.brightness-80]
+kind = "screen"
+shader = "80.glsl"
+
+[effects.preset.brightness-90]
+kind = "screen"
+shader = "90.glsl"
