@@ -83,7 +83,8 @@ signing key of [the Umbriel and Noctalia repository](https://docs.noctalia.dev/u
 Desktop settings are installed under `~/.config`, with copies of changed files
 in `~/.backups/umbriel-void.*`. Wallpapers from
 [Antiquay/wallpapers](https://github.com/Antiquay/wallpapers) go to
-`~/Pictures/wallpapers`. Existing wallpapers are kept. Account profiles,
+`~/Pictures/wallpapers` alongside the images bundled here, including the default
+`beach-blue.png`. Existing wallpapers are kept. Account profiles,
 logins, and VPN credentials stay local.
 
 Log out and back in to pick up the Sota Connect group, then select **Umbriel**
